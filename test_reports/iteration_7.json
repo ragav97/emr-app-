@@ -1,0 +1,105 @@
+{
+  "summary": "Iteration 7 testing completed for NeuroAlert NABH Platform. All 48 new tests passed. Tested: (1) assigned_wards scoping E2E - consultant ward filtering for escalation fanout works correctly, (2) Admin override of user's assigned_wards, (3) Shift-digest trigger POST /api/shift-digest/run-now, (4) Token-signed PDF public access GET /api/shift-digest/{token}/pdf, (5) Tampered/malformed token rejection, (6) Shift digest list with correct fields (no pdf_b64), (7) Scheduler jobs verified (shift_digest_07 and shift_digest_19), (8) All PWA static assets served (manifest.json, service-worker.js, offline.html, face-models, icons), (9) Audit chain integrity verified, (10) Twilio signature enforcement default OFF. All 38 iteration 6 regression tests also pass.",
+  "backend_issues": {
+    "critical": [],
+    "minor": []
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": []
+  },
+  "test_report_links": [
+    "/app/backend/tests/test_iteration7_shift_digest_wards.py",
+    "/app/test_reports/pytest/iteration7_results.xml"
+  ],
+  "action_items": [],
+  "critical_code_review_comments": [
+    "ASSIGNED_WARDS SCOPING VERIFIED: POST /api/users/me/assigned-wards with ['icu'] correctly filters escalation fanout - ER patient critical alert excludes Dr. Mehta, ICU patient includes Dr. Mehta",
+    "ASSIGNED_WARDS RESET VERIFIED: Empty assigned_wards list means consultant receives all ward alerts (no scoping)",
+    "ADMIN OVERRIDE VERIFIED: POST /api/users/{user_id}/assigned-wards as admin works; non-admin → 403",
+    "SHIFT DIGEST RUN-NOW VERIFIED: POST /api/shift-digest/run-now?hours=12 as admin/consultant returns ward_count>=1 with results containing url format https://.../api/shift-digest/{token}/pdf",
+    "SHIFT DIGEST RBAC VERIFIED: Nurse → 403, Intern → 403 for run-now and list endpoints",
+    "TOKEN-SIGNED PDF VERIFIED: GET /api/shift-digest/{token}/pdf with NO auth headers → 200, Content-Type application/pdf, body starts '%PDF-', X-Digest-Id and X-Expires-At headers present",
+    "TAMPERED TOKEN VERIFIED: 'bogus' → 403 'invalid_or_expired_token', 'a.b.c' → 403, valid format with wrong HMAC → 403 'token_mismatch'",
+    "SHIFT DIGEST LIST VERIFIED: GET /api/shift-digest/list returns rows with id, ward_id, patient_count, pdf_bytes>0, token, expires_at; DOES NOT include pdf_b64 field",
+    "SCHEDULER JOBS VERIFIED: Backend logs show 'Shift digest scheduler started — jobs: ['shift_digest_19', 'shift_digest_07']'",
+    "PWA ASSETS VERIFIED: /manifest.json, /service-worker.js, /offline.html, /face-models/tiny_face_detector_model-weights_manifest.json, /face-models/face_recognition_model-shard1 (4MB), /icons/icon-192.png, /icons/icon-512.png all return 200",
+    "AUDIT CHAIN VERIFIED: GET /api/audit-logs/verify → broken_count=0, integrity_ok=true",
+    "SHIFT DIGEST AUDIT VERIFIED: EXPORT audit entries with metadata.kind='shift_digest' created for each ward dispatch",
+    "PUBLIC PDF FETCH AUDIT VERIFIED: VIEW/CASE_SHEET audit entries with metadata.kind='shift_digest_fetch' created for public token PDF access",
+    "TWILIO SIGNATURE ENFORCEMENT VERIFIED: TWILIO_ENFORCE_SIGNATURE='false' (default) → /api/twilio/inbound works without X-Twilio-Signature header"
+  ],
+  "updated_files": [
+    "/app/backend/tests/test_iteration7_shift_digest_wards.py"
+  ],
+  "success_rate": {
+    "backend": "100%",
+    "frontend": "N/A (backend only testing)"
+  },
+  "test_credentials": {
+    "admin": "admin@neuroalert.in / Admin@NeuroAlert2026",
+    "consultant": "dr.mehta@neuroalert.in / Consultant@2026",
+    "nurse": "nurse.sneha@neuroalert.in / Nurse@2026",
+    "intern": "intern.ravi@neuroalert.in / Intern@2026",
+    "twilio_test_number": "+15005550006"
+  },
+  "seed_data_creation": "Used existing seeded patients and wards. Set consultant's personal_whatsapp to +15005550006 for escalation testing. Consultant's assigned_wards reset to empty after tests.",
+  "retest_needed": false,
+  "should_main_agent_self_test": false,
+  "context_for_next_testing_agent": "All iteration 7 features tested and working. Test file at /app/backend/tests/test_iteration7_shift_digest_wards.py covers: Assigned wards scoping (7 tests), Admin override assigned wards (4 tests), Shift digest trigger (4 tests), Token-signed PDF (5 tests), Shift digest list (4 tests), Static PWA assets (7 tests), Audit chain integrity (3 tests), Twilio signature enforcement (1 test), Regression (13 tests). Scheduler jobs verified via backend logs. All iteration 6 tests (38) also pass as regression.",
+  "tests_executed": {
+    "new_tests": {
+      "total": 48,
+      "passed": 48,
+      "failed": 0
+    },
+    "regression_tests": {
+      "iteration6_tests": {
+        "total": 38,
+        "passed": 38,
+        "failed": 0
+      }
+    },
+    "total_all_tests": 86,
+    "total_passed": 86,
+    "total_failed": 0
+  },
+  "features_verified": [
+    "POST /api/users/me/assigned-wards with ['icu'] — sets consultant's ward scope",
+    "GET /api/auth/me — returns assigned_wards=['icu'] when set",
+    "POST /api/vitals with critical vitals for ER patient — escalation.personal_fanout excludes Dr. Mehta (ICU-only)",
+    "POST /api/vitals with critical vitals for ICU patient — escalation.personal_fanout includes Dr. Mehta",
+    "POST /api/users/me/assigned-wards with [] — resets to all wards (no scoping)",
+    "After reset, ER critical alert includes Dr. Mehta",
+    "POST /api/users/{user_id}/assigned-wards as admin — works",
+    "POST /api/users/{user_id}/assigned-wards as nurse — 403",
+    "POST /api/shift-digest/run-now?hours=12 as admin — returns ward_count>=1 with results containing url",
+    "POST /api/shift-digest/run-now as consultant — works",
+    "POST /api/shift-digest/run-now as nurse — 403",
+    "POST /api/shift-digest/run-now as intern — 403",
+    "GET /api/shift-digest/{token}/pdf with NO auth — 200, application/pdf, starts with %PDF-",
+    "GET /api/shift-digest/{token}/pdf — X-Digest-Id and X-Expires-At headers present",
+    "GET /api/shift-digest/bogus/pdf — 403 'invalid_or_expired_token'",
+    "GET /api/shift-digest/a.b.c/pdf — 403",
+    "GET /api/shift-digest/{tampered-hmac}/pdf — 403 'token_mismatch'",
+    "GET /api/shift-digest/list?limit=5 as admin — returns rows with id, ward_id, patient_count, pdf_bytes>0, token, expires_at",
+    "GET /api/shift-digest/list — DOES NOT include pdf_b64 field",
+    "GET /api/shift-digest/list as consultant — works",
+    "GET /api/shift-digest/list as nurse — 403",
+    "GET /api/shift-digest/list as intern — 403",
+    "Scheduler jobs: shift_digest_07 and shift_digest_19 registered",
+    "GET /manifest.json — 200",
+    "GET /service-worker.js — 200",
+    "GET /offline.html — 200",
+    "GET /face-models/tiny_face_detector_model-weights_manifest.json — 200",
+    "GET /face-models/face_recognition_model-shard1 — 200, size >= 4MB",
+    "GET /icons/icon-192.png — 200",
+    "GET /icons/icon-512.png — 200",
+    "GET /api/audit-logs/verify — broken_count=0, integrity_ok=true",
+    "EXPORT audit entries with metadata.kind='shift_digest' created",
+    "VIEW/CASE_SHEET audit entries with metadata.kind='shift_digest_fetch' created",
+    "POST /api/twilio/inbound without X-Twilio-Signature — 200 (enforcement OFF)",
+    "Regression: All iteration 6 tests pass (38/38)"
+  ]
+}

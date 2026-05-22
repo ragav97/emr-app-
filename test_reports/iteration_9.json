@@ -1,0 +1,133 @@
+{
+  "summary": "Iteration 9 testing completed for NeuroAlert NABH Platform OPD Module. All 48 new tests passed. Tested: (1) Imaging upload with multipart form returns {id, patient_id, uhid, path, mime, size_bytes, sha256, original_name, uploaded_by}, files stored at /data/patients/{uhid}/imaging/{id}.ext, (2) Unsupported extension (.exe) returns 400, (3) GET /api/opd/imaging/{patient_id} returns list sorted desc by uploaded_at, (4) GET /api/opd/imaging/file/{file_id} streams raw file with correct mime type, unknown file_id returns 404, (5) POST /api/opd/imaging/{file_id}/analyze with Gemini Vision returns {summary, findings[], confidence, disclaimer, model:'gemini-2.5-flash'}, disclaimer contains 'Radiologist/Consultant', result stored on imaging row as vision_ai.result, (6) Non-image (PDF) analyze returns model='skipped' with disclaimer still containing 'Radiologist/Consultant', (7) POST /api/opd/notes with full OpdNoteIn payload returns {id, type:'opd', uhid, e_signature_token, author_id, author_name, author_role, created_at, plus all sent fields}, (8) GET /api/opd/notes/{patient_id} returns notes desc by created_at, (9) GET /api/opd/notes/{note_id}/pdf returns application/pdf starting with '%PDF', audit row written with metadata.kind='opd_pdf', (10) POST /api/opd/pharmacy/send with prescriptions returns {status:'ROUTED', prescriptions, pharmacy_id, e_signature_token}, no prescriptions returns 400, (11) Audit chain verified broken_count=0, (12) RBAC verified - nurse can use all OPD endpoints. All iteration 8 regression tests (39) also pass.",
+  "backend_issues": {
+    "critical": [],
+    "minor": []
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": []
+  },
+  "test_report_links": [
+    "/app/backend/tests/test_iteration9_opd_module.py",
+    "/app/test_reports/pytest/iteration9_results.xml"
+  ],
+  "action_items": [],
+  "critical_code_review_comments": [
+    "IMAGING UPLOAD VERIFIED: POST /api/opd/imaging/upload with multipart form (patient_id + file) returns {id, patient_id, uhid, path, mime, size_bytes, sha256, original_name, uploaded_by}",
+    "DISK STORAGE VERIFIED: Files stored at /data/patients/{uhid}/imaging/{id}.ext - path in Mongo is relative to IMAGING_ROOT",
+    "UNSUPPORTED EXTENSION VERIFIED: .exe upload returns 400 'unsupported_extension'",
+    "IMAGING LIST VERIFIED: GET /api/opd/imaging/{patient_id} returns list sorted desc by uploaded_at",
+    "IMAGING FILE FETCH VERIFIED: GET /api/opd/imaging/file/{file_id} streams raw file with correct mime type; unknown file_id returns 404",
+    "VISION AI ANALYZE VERIFIED: POST /api/opd/imaging/{file_id}/analyze returns {summary, findings[], confidence, disclaimer, model:'gemini-2.5-flash'}",
+    "DISCLAIMER VERIFIED: Contains literal string 'Radiologist/Consultant' as required",
+    "VISION AI STORAGE VERIFIED: Result stored on imaging row as vision_ai.result with analyzed_at, analyzed_by, question",
+    "NON-IMAGE ANALYZE VERIFIED: PDF analyze returns model='skipped' with disclaimer still containing 'Radiologist/Consultant'",
+    "OPD NOTE CREATE VERIFIED: POST /api/opd/notes returns {id, type:'opd', uhid, e_signature_token, author_id, author_name, author_role, created_at, plus all sent fields}",
+    "OPD NOTE LIST VERIFIED: GET /api/opd/notes/{patient_id} returns notes sorted desc by created_at",
+    "OPD PDF EXPORT VERIFIED: GET /api/opd/notes/{note_id}/pdf returns application/pdf starting with '%PDF'",
+    "OPD PDF AUDIT VERIFIED: EXPORT/CASE_SHEET audit entry created with metadata.kind='opd_pdf'",
+    "PHARMACY ROUTING VERIFIED: POST /api/opd/pharmacy/send with prescriptions returns {status:'ROUTED', prescriptions, pharmacy_id, e_signature_token}",
+    "PHARMACY NO RX VERIFIED: Note without prescriptions returns 400 'no_prescriptions_on_note'",
+    "AUDIT CHAIN VERIFIED: GET /api/audit-logs/verify returns broken_count=0, integrity_ok=true",
+    "IMAGING UPLOAD AUDIT VERIFIED: CREATE/CASE_SHEET audit entry created for each upload",
+    "VISION AI AUDIT VERIFIED: CREATE/CASE_SHEET audit entry created with metadata.kind='vision_ai'",
+    "RBAC VERIFIED: Nurse can use all OPD endpoints (upload, list, fetch, create note, list notes, export PDF, send to pharmacy)"
+  ],
+  "updated_files": [
+    "/app/backend/tests/test_iteration9_opd_module.py"
+  ],
+  "success_rate": {
+    "backend": "100%",
+    "frontend": "N/A (backend only testing)"
+  },
+  "test_credentials": {
+    "admin": "admin@neuroalert.in / Admin@NeuroAlert2026",
+    "consultant": "dr.mehta@neuroalert.in / Consultant@2026",
+    "nurse": "nurse.sneha@neuroalert.in / Nurse@2026"
+  },
+  "seed_data_creation": "Used existing seeded patients. Created test PNG images using PIL for imaging upload tests. Created minimal PDF for non-image analyze test.",
+  "retest_needed": false,
+  "should_main_agent_self_test": false,
+  "context_for_next_testing_agent": "All iteration 9 OPD module features tested and working. Test file at /app/backend/tests/test_iteration9_opd_module.py covers: Imaging upload (4 tests), Imaging list (3 tests), Imaging file fetch (3 tests), Vision AI analyze (4 tests), Vision AI non-image (1 test), OPD note CRUD (4 tests), OPD PDF export (4 tests), Pharmacy routing (4 tests), OPD RBAC (7 tests), Audit chain (3 tests), Regression (11 tests). Files stored at /data/patients/{uhid}/imaging/. Gemini Vision AI integration is REAL (not mocked) - uses EMERGENT_LLM_KEY. All iteration 8 tests (39) also pass as regression.",
+  "tests_executed": {
+    "new_tests": {
+      "total": 48,
+      "passed": 48,
+      "failed": 0
+    },
+    "regression_tests": {
+      "iteration8_tests": {
+        "total": 39,
+        "passed": 39,
+        "failed": 0
+      }
+    },
+    "total_all_tests": 87,
+    "total_passed": 87,
+    "total_failed": 0
+  },
+  "features_verified": [
+    "POST /api/opd/imaging/upload with multipart form (patient_id + file) — 200 with {id, patient_id, uhid, path, mime, size_bytes, sha256, original_name, uploaded_by}",
+    "File stored at /data/patients/{uhid}/imaging/{id}.ext on disk",
+    "Path in Mongo is relative to IMAGING_ROOT",
+    "Unsupported extension (.exe) — 400 'unsupported_extension'",
+    "Invalid patient_id — 404 'patient_not_found'",
+    "Upload without auth — 401",
+    "GET /api/opd/imaging/{patient_id} — returns list sorted desc by uploaded_at",
+    "GET /api/opd/imaging/{patient_id} for empty patient — returns []",
+    "GET /api/opd/imaging/{patient_id} without auth — 401",
+    "GET /api/opd/imaging/file/{file_id} — streams raw file with correct mime type",
+    "GET /api/opd/imaging/file/{file_id} for unknown file — 404",
+    "GET /api/opd/imaging/file/{file_id} without auth — 401",
+    "POST /api/opd/imaging/{file_id}/analyze — returns {summary, findings[], confidence, disclaimer, model:'gemini-2.5-flash'}",
+    "Disclaimer contains 'Radiologist/Consultant'",
+    "Vision AI result stored on imaging row as vision_ai.result",
+    "POST /api/opd/imaging/{file_id}/analyze for unknown file — 404",
+    "POST /api/opd/imaging/{file_id}/analyze without auth — 401",
+    "POST /api/opd/imaging/{file_id}/analyze for PDF — returns model='skipped' with disclaimer containing 'Radiologist/Consultant'",
+    "POST /api/opd/notes with full OpdNoteIn — 200 with {id, type:'opd', uhid, e_signature_token, author_id, author_name, author_role, created_at, plus all sent fields}",
+    "GET /api/opd/notes/{patient_id} — returns notes sorted desc by created_at",
+    "POST /api/opd/notes with invalid patient — 404",
+    "POST /api/opd/notes without auth — 401",
+    "GET /api/opd/notes/{note_id}/pdf — returns application/pdf starting with '%PDF'",
+    "PDF export creates EXPORT/CASE_SHEET audit entry with metadata.kind='opd_pdf'",
+    "GET /api/opd/notes/{note_id}/pdf for unknown note — 404",
+    "GET /api/opd/notes/{note_id}/pdf without auth — 401",
+    "POST /api/opd/pharmacy/send with prescriptions — 200 {status:'ROUTED', prescriptions, pharmacy_id, e_signature_token}",
+    "POST /api/opd/pharmacy/send with no prescriptions — 400 'no_prescriptions_on_note'",
+    "POST /api/opd/pharmacy/send for unknown note — 404",
+    "POST /api/opd/pharmacy/send without auth — 401",
+    "Nurse can upload imaging — 200",
+    "Nurse can list imaging — 200",
+    "Nurse can fetch imaging file — 200",
+    "Nurse can create OPD note — 200",
+    "Nurse can list OPD notes — 200",
+    "Nurse can export OPD PDF — 200",
+    "Nurse can send to pharmacy — 200",
+    "GET /api/audit-logs/verify — broken_count=0, integrity_ok=true",
+    "Imaging upload creates CREATE/CASE_SHEET audit entry",
+    "Vision AI analyze creates CREATE/CASE_SHEET audit entry with metadata.kind='vision_ai'",
+    "Regression: Health endpoint — 200",
+    "Regression: Login — 200",
+    "Regression: Patients list — 200",
+    "Regression: Wards list — 200",
+    "Regression: Vitals — 200",
+    "Regression: Escalation rules — 200",
+    "Regression: Shift digest list — 200",
+    "Regression: Handover PDF — 200",
+    "Regression: Push VAPID key — 200",
+    "Regression: Audit logs — 200"
+  ],
+  "disk_storage_verification": {
+    "imaging_root": "/data/patients",
+    "sample_files_found": [
+      "/data/patients/NA2026134545/imaging/7afeae96-81e8-4720-8f43-b8c54ab208e4.png",
+      "/data/patients/NA2026134545/imaging/789a5832-a63a-4271-97f5-f45ecbe1288e.png",
+      "/data/patients/NA2026134545/imaging/8fbf8313-5b4f-40e6-bf4c-ea2fa95fdcd3.png",
+      "/data/patients/NA2026134545/imaging/bce7f638-ab95-42f1-bbd7-15c0910cae69.png",
+      "/data/patients/NA2026134545/imaging/ffe7957e-2eef-4169-924e-3f85b817031e.pdf"
+    ]
+  }
+}

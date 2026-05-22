@@ -1,0 +1,146 @@
+{
+  "theme": "light",
+  "archetype": "1 (Organic & Earthy with Clinical Precision)",
+  "design_philosophy": "Clinical but humane. Linear-grade polish × clinical precision × Indian hospital pragmatism. Incredibly lightweight, low cognitive load. Fast, surgical, calm under pressure.",
+  "colors": {
+    "background": {
+      "light": "#FAFAF8",
+      "dark": "#0A0C0C",
+      "description": "Warm paper tone for light mode (NO pure white). Deep tinted black for dark mode."
+    },
+    "surface": {
+      "light": "#F2F2EF",
+      "dark": "#131617",
+      "description": "Slightly darker warm tone for cards, sidebars, and chat background."
+    },
+    "primary": {
+      "light": "#0B3B40",
+      "dark": "#1A6B73",
+      "description": "Deep ink teal. Use for primary buttons, active states, and dominant branding elements. Calm and precise."
+    },
+    "text": {
+      "primary": "#1A1D1E",
+      "secondary": "#5C6466",
+      "muted": "#8A9496",
+      "inverse": "#FAFAF8"
+    },
+    "accents": {
+      "alert": "#D97706",
+      "safe_signed": "#059669",
+      "critical_deleted": "#DC2626",
+      "chat_bubble_sent": "#E6F0F2",
+      "chat_bubble_received": "#FFFFFF",
+      "highlight_abbreviation": "#FEF08A"
+    },
+    "borders": {
+      "default": "#E5E5E0",
+      "dark": "#2A2E30"
+    }
+  },
+  "typography": {
+    "fonts": {
+      "headings": "Instrument Serif",
+      "body": "Geist",
+      "data_and_mono": "JetBrains Mono"
+    },
+    "rules": {
+      "h1": "text-4xl sm:text-5xl lg:text-6xl tracking-tight leading-none font-normal",
+      "h2": "text-2xl sm:text-3xl lg:text-4xl tracking-tight leading-tight font-normal",
+      "h3": "text-xl sm:text-2xl tracking-tight font-medium",
+      "body": "text-base leading-relaxed tracking-normal font-normal",
+      "data": "text-sm sm:text-base font-medium tracking-tight",
+      "mono_stats": "font-mono text-sm tracking-tighter",
+      "labels": "text-xs uppercase tracking-[0.2em] font-bold text-secondary"
+    },
+    "anti_patterns": "DO NOT use Inter, Roboto, or generic sans-serif for headings. Avoid excessive bold weights; rely on typographic contrast between Instrument Serif (expressive) and Geist/JetBrains Mono (functional)."
+  },
+  "spacing_and_layout": {
+    "philosophy": "Generous spacing combined with functional density. High-density data areas (tables) maintain breathable row heights.",
+    "grid_system": {
+      "ward_dashboard": "The Control Room Grid. grid-cols-1 md:grid-cols-3 lg:grid-cols-4 with gap-4 or gap-6. Every widget must span deliberately.",
+      "cards": "Subtle, flat 1px border. NO shadow unless hovering. Nested radii: child <= parent."
+    },
+    "containers": "Use max-w-7xl for standard views. Full-width px-4 md:px-8 for dense data (Audit, Timeline)."
+  },
+  "components": {
+    "navigation": {
+      "header": "Sticky header with crystal glassmorphism: backdrop-blur-xl bg-[#FAFAF8]/80 (light) or bg-[#0A0C0C]/80 (dark). 1px subtle bottom border.",
+      "sidebar": "Flat surface. Active states use Deep Ink Teal background with inverse text."
+    },
+    "dense_data_tables": {
+      "style": "SaaSFrame-inspired medical patterns. Zebra striping, sticky headers, right-aligned numeric data. Hover effect on rows.",
+      "row_height": "Generous row height (py-3 or py-4) to allow fast scanning at arm's length.",
+      "typography": "Use JetBrains Mono for IDs, UHID, timestamps, and numeric vitals."
+    },
+    "voice_parser_interface": {
+      "mic_button": "Massive, highly tappable (min 80x80px). Deep Ink Teal with subtle pulse animation when active.",
+      "ai_cards": "5 NABH structured cards. Minimalist bento layout. Abbreviations flagged with sharp yellow highlight for 1-tap confirmation."
+    },
+    "chat_console": {
+      "layout": "WhatsApp-style but clinical. Left sidebar: channels. Right pane: routed messages.",
+      "bubbles": "Sent: Deep Ink Teal tint (#E6F0F2 or dark variant). Received: White/Surface. No generic WhatsApp green.",
+      "context_pills": "Small JetBrains Mono pills inside bubbles for patient context (e.g., [BED 12 - ICU])."
+    },
+    "vitals_charts": {
+      "library": "Recharts (Line and Area charts)",
+      "style": "Minimalist axes. Deep Ink Teal for main vital line, Alert Amber for abnormal ranges. No grid-line clutter."
+    },
+    "buttons": {
+      "primary": "bg-[#0B3B40] text-[#FAFAF8] rounded-md px-6 py-2 hover:bg-[#082A2E] transition-colors",
+      "secondary": "bg-transparent border border-[#E5E5E0] text-[#1A1D1E] hover:bg-[#F2F2EF]",
+      "destructive": "bg-transparent border border-[#DC2626] text-[#DC2626] hover:bg-[#DC2626] hover:text-white"
+    },
+    "e_signature": {
+      "interaction": "Micro-animation ink-stamp effect when applied. UI changes from neutral to Clinical Mint."
+    }
+  },
+  "motion_and_interactions": {
+    "general": "Fast, surgical micro-interactions. No long staggering animations.",
+    "hover_states": "-translate-y-[1px] shadow-sm transition-all duration-200 ease-out",
+    "stamping": "Scale down slightly on click, then rapid stamp overlay with spring physics (Framer Motion).",
+    "voice_recording": "Subtle concentric glowing rings around the mic button indicating active listening."
+  },
+  "accessibility": {
+    "contrast": "Minimum AA standard. Ensure text over Deep Ink Teal is pure inverse.",
+    "tap_targets": "Minimum 44x44px for all interactive elements, vital for bedside mobile usage.",
+    "testing_attributes": "All interactive elements MUST include data-testid (e.g., data-testid='voice-record-btn')."
+  },
+  "media": {
+    "images": [
+      {
+        "category": "hero_background_abstract",
+        "url": "https://images.unsplash.com/photo-1601662528567-526cd06f6582?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2Njd8MHwxfHNlYXJjaHwyfHxwYXBlciUyMHRleHR1cmV8ZW58MHx8fHwxNzc2NDgyNDIwfDA&ixlib=rb-4.1.0&q=85",
+        "description": "Subtle paper texture for login/auth screen backgrounds, tinted warm.",
+        "usage": "Use as a full-screen background overlay with low opacity (10-20%) to kill digital flatness."
+      },
+      {
+        "category": "avatars",
+        "url": "https://images.unsplash.com/photo-1678940805950-73f2127f9d4e?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1Nzd8MHwxfHNlYXJjaHwzfHxpbmRpYW4lMjBkb2N0b3IlMjBwb3J0cmFpdHxlbnwwfHx8fDE3NzY0ODI0MTN8MA&ixlib=rb-4.1.0&q=85",
+        "description": "Professional avatar for Consultant/Doctor profiles.",
+        "usage": "Crop into perfect circles for the role selector and chat console UI."
+      },
+      {
+        "category": "ward_context",
+        "url": "https://images.unsplash.com/photo-1648224395331-06117e433549?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1OTV8MHwxfHNlYXJjaHwyfHxob3NwaXRhbCUyMHdhcmQlMjBiYWNrZ3JvdW5kfGVufDB8fHx8MTc3NjQ4MjQyMXww&ixlib=rb-4.1.0&q=85",
+        "description": "Hospital ward background, to be used sparingly if visual context is needed on the login screen.",
+        "usage": "Highly blurred or behind a heavy dark overlay, never competing with text."
+      }
+    ],
+    "icons": {
+      "library": "@phosphor-icons/react",
+      "style": "Duotone or Regular weight. Ensures clarity and a premium medical feel."
+    }
+  },
+  "instructions_to_main_agent": {
+    "setup": "Install @phosphor-icons/react, framer-motion, recharts. Use pure HTML+Tailwind for complex overlapping elements, Shadcn for interactive logic (Dialogs, Selects, Tables) but heavily customize them to remove default Vercel styles.",
+    "fonts": "Import 'Instrument Serif' (headings), 'Geist' or 'Geist Sans' (body), and 'JetBrains Mono' (data/numbers) via Google Fonts or Fontsource.",
+    "execution_order": "1. Set up global Tailwind colors (deep ink teal, warm paper bg). 2. Build the Biometric Login + Role Selector. 3. Construct the Ward Dashboard with the Control Room Grid. 4. Implement the complex Voice Parser UI and Handover Timeline. 5. Assemble the WhatsApp-style clinical chat. 6. Build the dense data table for Audit Logs.",
+    "strict_rules": [
+      "No generic purple or blue gradients. Strictly adhere to the Deep Ink Teal and Warm Paper palette.",
+      "Add data-testid attributes to EVERY button, input, and interactive tab.",
+      "Ensure table cells containing decimals or vitals use JetBrains Mono and are right-aligned.",
+      "Implement the 'ink stamp' micro-animation for the e-signature flow using framer-motion.",
+      "Do NOT use placeholder text or dummy image URLs. Use the provided Unsplash URLs."
+    ]
+  }
+}

@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="25" failures="8" skipped="5" tests="39" time="4.154" timestamp="2026-04-20T18:54:17.678615+00:00" hostname="agent-env-b38bf762-8d4d-4c43-887d-c3172c1b39cd"><testcase classname="backend.tests.test_iteration10_regression.TestDischargeModule" name="test_events_preview_returns_events_structure" time="1.576"><error message="failed on setup with &quot;AssertionError: Failed to get patients: {&quot;detail&quot;:&quot;Invalid token&quot;}&#10;assert 401 == 200&#10; +  where 401 = &lt;Response [401]&gt;.status_code&quot;">backend/tests/test_iteration10_regression.py:70: in test_patient_id
+    assert resp.status_code == 200, f"Failed to get patients: {resp.text}"
+E   AssertionError: Failed to get patients: {"detail":"Invalid token"}
+E   assert 401 == 200
+E    +  where 401 = &lt;Response [401]&gt;.status_code</error></testcase><testcase classname="backend.tests.test_iteration10_regression.TestDischargeModule" name="test_events_preview_requires_auth" time="0.000"><error message="failed on setup with &quot;AssertionError: Failed to get patients: {&quot;detail&quot;:&quot;Invalid token&quot;}&#10;assert 401 == 200&#10; +  where 401 = &lt;Response [401]&gt;.status_code&quot;">backend/tests/test_iteration10_regression.py:70: in test_patient_id
+    assert resp.status_code == 200, f"Failed to get patients: {resp.text}"
+E   AssertionError: Failed to get patients: {"detail":"Invalid token"}
+E   assert 401 == 200
+E    +  where 401 = &lt;Response [401]&gt;.status_code</error></testcase><testcase classname="backend.tests.test_iteration10_regression.TestDischargeModule" name="test_events_preview_invalid_patient" time="0.119"><failure message="AssertionError: Should return 404 for invalid patient&#10;assert 401 == 404&#10; +  where 401 = &lt;Response [401]&gt;.status_code">backend/tests/test_iteration10_regression.py:112: in test_events_preview_invalid_patient
+    assert resp.status_code == 404, "Should return 404 for invalid patient"
+E   AssertionError: Should return 404 for invalid patient
+E   assert 401 == 404
+E    +  where 401 = &lt;Response [401]&gt;.status_code</failure></testcase><testcase classname="backend.tests.test_iteration10_regression.TestDischargeModule" name="test_generate_discharge_creates_summary" time="0.000"><error message="failed on setup with &quot;AssertionError: Failed to get patients: {&quot;detail&quot;:&quot;Invalid token&quot;}&#10;assert 401 == 200&#10; +  where 401 = &lt;Response [401]&gt;.status_code&quot;">backend/tests/test_iteration10_regression.py:70: in test_patient_id
+    assert resp.status_code == 200, f"Failed to get patients: {resp.text}"
+E   AssertionError: Failed to get patients: {"detail":"Invalid token"}
+E   assert 401 == 200
+E    +  where 401 = &lt;Response [401]&gt;.status_code</error></testcase><testcase classname="backend.tests.test_iteration10_regression.TestDischargeModule" name="test_list_discharge_summaries" time="0.000"><error message="failed on setup with &quot;AssertionError: Failed to get patients: {&quot;detail&quot;:&quot;Invalid token&quot;}&#10;assert 401 == 200&#10; +  where 401 = &lt;Response [401]&gt;.status_code&quot;">backend/tests/test_iteration10_regression.py:70: in test_patient_id
+    assert resp.status_code == 200, f"Failed to get patients: {resp.text}"
+E   AssertionError: Failed to get patients: {"detail":"Invalid token"}
+E   assert 401 == 200
+E    +  where 401 = &lt;Response [401]&gt;.status_code</error></testcase><testcase classname="backend.tests.test_iteration10_regression.TestDischargeModule" name="test_get_discharge_pdf" time="0.000"><skipped type="pytest.skip" message="No discharge ID from previous test">/app/backend/tests/test_iteration10_regression.py:166: No discharge ID from previous test</skipped></testcase><testcase classname="backend.tests.test_iteration10_regression.TestDischargeModule" name="test_get_discharge_pdf_invalid_id" time="0.124"><failure message="AssertionError: Should return 404 for invalid discharge ID&#10;assert 401 == 404&#10; +  where 401 = &lt;Response [401]&gt;.status_code">backend/tests/test_iteration10_regression.py:182: in test_get_discharge_pdf_invalid_id
+    assert resp.status_code == 404, "Should return 404 for invalid discharge ID"
+E   AssertionError: Should return 404 for invalid discharge ID
+E   assert 401 == 404
+E    +  where 401 = &lt;Response [401]&gt;.status_code</failure></testcase><testcase classname="backend.tests.test_iteration10_regression.TestDocumentsModule" name="test_upload_document_consent" time="0.000"><error message="failed on setup with &quot;AssertionError: Failed to get patients: {&quot;detail&quot;:&quot;Invalid token&quot;}&#10;assert 401 == 200&#10; +  where 401 = &lt;Response [401]&gt;.status_code&quot;">backend/tests/test_iteration10_regression.py:70: in test_patient_id
+    assert resp.status_code == 200, f"Failed to get patients: {resp.text}"
+E   AssertionError: Failed to get patients: {"detail":"Invalid token"}
+E   assert 401 == 200
+E    +  where 401 = &lt;Response [401]&gt;.status_code</error></testcase><testcase classname="backend.tests.test_iteration10_regression.TestDocumentsModule" name="test_upload_document_invalid_category" time="0.000"><error message="failed on setup with &quot;AssertionError: Failed to get patients: {&quot;detail&quot;:&quot;Invalid token&quot;}&#10;assert 401 == 200&#10; +  where 401 = &lt;Response [401]&gt;.status_code&quot;">backend/tests/test_iteration10_regression.py:70: in test_patient_id
+    assert resp.status_code == 200, f"Failed to get patients: {resp.text}"
+E   AssertionError: Failed to get patients: {"detail":"Invalid token"}
+E   assert 401 == 200
+E    +  where 401 = &lt;Response [401]&gt;.status_code</error></testcase><testcase classname="backend.tests.test_iteration10_regression.TestDocumentsModule" name="test_list_documents_for_patient" time="0.000"><error message="failed on setup with &quot;AssertionError: Failed to get patients: {&quot;detail&quot;:&quot;Invalid token&quot;}&#10;assert 401 == 200&#10; +  where 401 = &lt;Response [401]&gt;.status_code&quot;">backend/tests/test_iteration10_regression.py:70: in test_patient_id
+    assert resp.status_code == 200, f"Failed to get patients: {resp.text}"
+E   AssertionError: Failed to get patients: {"detail":"Invalid token"}
+E   assert 401 == 200
+E    +  where 401 = &lt;Response [401]&gt;.status_code</error></testcase><testcase classname="backend.tests.test_iteration10_regression.TestDocumentsModule" name="test_sign_document" time="0.000"><skipped type="pytest.skip" message="No document ID from previous test">/app/backend/tests/test_iteration10_regression.py:252: No document ID from previous test</skipped></testcase><testcase classname="backend.tests.test_iteration10_regression.TestDocumentsModule" name="test_delete_document_soft_delete" time="0.000"><skipped type="pytest.skip" message="No document ID from previous test">/app/backend/tests/test_iteration10_regression.py:268: No document ID from previous test</skipped></testcase><testcase classname="backend.tests.test_iteration10_regression.TestDocumentsModule" name="test_deleted_document_not_in_list" time="0.000"><error message="failed on setup with &quot;AssertionError: Failed to get patients: {&quot;detail&quot;:&quot;Invalid token&quot;}&#10;assert 401 == 200&#10; +  where 401 = &lt;Response [401]&gt;.status_code&quot;">backend/tests/test_iteration10_regression.py:70: in test_patient_id
+    assert resp.status_code == 200, f"Failed to get patients: {resp.text}"
+E   AssertionError: Failed to get patients: {"detail":"Invalid token"}
+E   assert 401 == 200
+E    +  where 401 = &lt;Response [401]&gt;.status_code</error></testcase><testcase classname="backend.tests.test_iteration10_regression.TestBillingModule" name="test_get_billing_snapshot" time="0.000"><error message="failed on setup with &quot;AssertionError: Failed to get patients: {&quot;detail&quot;:&quot;Invalid token&quot;}&#10;assert 401 == 200&#10; +  where 401 = &lt;Response [401]&gt;.status_code&quot;">backend/tests/test_iteration10_regression.py:70: in test_patient_id
+    assert resp.status_code == 200, f"Failed to get patients: {resp.text}"
+E   AssertionError: Failed to get patients: {"detail":"Invalid token"}
+E   assert 401 == 200
+E    +  where 401 = &lt;Response [401]&gt;.status_code</error></testcase><testcase classname="backend.tests.test_iteration10_regression.TestBillingModule" name="test_add_charge_transaction" time="0.000"><error message="failed on setup with &quot;AssertionError: Failed to get patients: {&quot;detail&quot;:&quot;Invalid token&quot;}&#10;assert 401 == 200&#10; +  where 401 = &lt;Response [401]&gt;.status_code&quot;">backend/tests/test_iteration10_regression.py:70: in test_patient_id
+    assert resp.status_code == 200, f"Failed to get patients: {resp.text}"
+E   AssertionError: Failed to get patients: {"detail":"Invalid token"}
+E   assert 401 == 200
+E    +  where 401 = &lt;Response [401]&gt;.status_code</error></testcase><testcase classname="backend.tests.test_iteration10_regression.TestBillingModule" name="test_add_payment_transaction" time="0.000"><error message="failed on setup with &quot;AssertionError: Failed to get patients: {&quot;detail&quot;:&quot;Invalid token&quot;}&#10;assert 401 == 200&#10; +  where 401 = &lt;Response [401]&gt;.status_code&quot;">backend/tests/test_iteration10_regression.py:70: in test_patient_id
+    assert resp.status_code == 200, f"Failed to get patients: {resp.text}"
+E   AssertionError: Failed to get patients: {"detail":"Invalid token"}
+E   assert 401 == 200
+E    +  where 401 = &lt;Response [401]&gt;.status_code</error></testcase><testcase classname="backend.tests.test_iteration10_regression.TestBillingModule" name="test_ledger_has_running_balance" time="0.000"><error message="failed on setup with &quot;AssertionError: Failed to get patients: {&quot;detail&quot;:&quot;Invalid token&quot;}&#10;assert 401 == 200&#10; +  where 401 = &lt;Response [401]&gt;.status_code&quot;">backend/tests/test_iteration10_regression.py:70: in test_patient_id
+    assert resp.status_code == 200, f"Failed to get patients: {resp.text}"
+E   AssertionError: Failed to get patients: {"detail":"Invalid token"}
+E   assert 401 == 200
+E    +  where 401 = &lt;Response [401]&gt;.status_code</error></testcase><testcase classname="backend.tests.test_iteration10_regression.TestBillingModule" name="test_upsert_insurance" time="0.000"><error message="failed on setup with &quot;AssertionError: Failed to get patients: {&quot;detail&quot;:&quot;Invalid token&quot;}&#10;assert 401 == 200&#10; +  where 401 = &lt;Response [401]&gt;.status_code&quot;">backend/tests/test_iteration10_regression.py:70: in test_patient_id
+    assert resp.status_code == 200, f"Failed to get patients: {resp.text}"
+E   AssertionError: Failed to get patients: {"detail":"Invalid token"}
+E   assert 401 == 200
+E    +  where 401 = &lt;Response [401]&gt;.status_code</error></testcase><testcase classname="backend.tests.test_iteration10_regression.TestBillingModule" name="test_get_insurance" time="0.000"><error message="failed on setup with &quot;AssertionError: Failed to get patients: {&quot;detail&quot;:&quot;Invalid token&quot;}&#10;assert 401 == 200&#10; +  where 401 = &lt;Response [401]&gt;.status_code&quot;">backend/tests/test_iteration10_regression.py:70: in test_patient_id
+    assert resp.status_code == 200, f"Failed to get patients: {resp.text}"
+E   AssertionError: Failed to get patients: {"detail":"Invalid token"}
+E   assert 401 == 200
+E    +  where 401 = &lt;Response [401]&gt;.status_code</error></testcase><testcase classname="backend.tests.test_iteration10_regression.TestBillingModule" name="test_submit_claim" time="0.000"><error message="failed on setup with &quot;AssertionError: Failed to get patients: {&quot;detail&quot;:&quot;Invalid token&quot;}&#10;assert 401 == 200&#10; +  where 401 = &lt;Response [401]&gt;.status_code&quot;">backend/tests/test_iteration10_regression.py:70: in test_patient_id
+    assert resp.status_code == 200, f"Failed to get patients: {resp.text}"
+E   AssertionError: Failed to get patients: {"detail":"Invalid token"}
+E   assert 401 == 200
+E    +  where 401 = &lt;Response [401]&gt;.status_code</error></testcase><testcase classname="backend.tests.test_iteration10_regression.TestBillingModule" name="test_update_claim_status" time="0.000"><skipped type="pytest.skip" message="No claim ID from previous test">/app/backend/tests/test_iteration10_regression.py:433: No claim ID from previous test</skipped></testcase><testcase classname="backend.tests.test_iteration10_regression.TestLabResultsModule" name="test_get_catalog_returns_panels" time="0.166"><failure message="AssertionError: Get catalog failed: {&quot;detail&quot;:&quot;Invalid token&quot;}&#10;assert 401 == 200&#10; +  where 401 = &lt;Response [401]&gt;.status_code">backend/tests/test_iteration10_regression.py:461: in test_get_catalog_returns_panels
+    assert resp.status_code == 200, f"Get catalog failed: {resp.text}"
+E   AssertionError: Get catalog failed: {"detail":"Invalid token"}
+E   assert 401 == 200
+E    +  where 401 = &lt;Response [401]&gt;.status_code</failure></testcase><testcase classname="backend.tests.test_iteration10_regression.TestLabResultsModule" name="test_catalog_cbc_has_expected_metrics" time="0.116"><failure message="assert 401 == 200&#10; +  where 401 = &lt;Response [401]&gt;.status_code">backend/tests/test_iteration10_regression.py:480: in test_catalog_cbc_has_expected_metrics
+    assert resp.status_code == 200
+E   assert 401 == 200
+E    +  where 401 = &lt;Response [401]&gt;.status_code</failure></testcase><testcase classname="backend.tests.test_iteration10_regression.TestLabResultsModule" name="test_create_cbc_panel_with_auto_grading" time="0.000"><error message="failed on setup with &quot;AssertionError: Failed to get patients: {&quot;detail&quot;:&quot;Invalid token&quot;}&#10;assert 401 == 200&#10; +  where 401 = &lt;Response [401]&gt;.status_code&quot;">backend/tests/test_iteration10_regression.py:70: in test_patient_id
+    assert resp.status_code == 200, f"Failed to get patients: {resp.text}"
+E   AssertionError: Failed to get patients: {"detail":"Invalid token"}
+E   assert 401 == 200
+E    +  where 401 = &lt;Response [401]&gt;.status_code</error></testcase><testcase classname="backend.tests.test_iteration10_regression.TestLabResultsModule" name="test_create_panel_unknown_panel_rejected" time="0.000"><error message="failed on setup with &quot;AssertionError: Failed to get patients: {&quot;detail&quot;:&quot;Invalid token&quot;}&#10;assert 401 == 200&#10; +  where 401 = &lt;Response [401]&gt;.status_code&quot;">backend/tests/test_iteration10_regression.py:70: in test_patient_id
+    assert resp.status_code == 200, f"Failed to get patients: {resp.text}"
+E   AssertionError: Failed to get patients: {"detail":"Invalid token"}
+E   assert 401 == 200
+E    +  where 401 = &lt;Response [401]&gt;.status_code</error></testcase><testcase classname="backend.tests.test_iteration10_regression.TestLabResultsModule" name="test_create_panel_no_valid_metrics_rejected" time="0.000"><error message="failed on setup with &quot;AssertionError: Failed to get patients: {&quot;detail&quot;:&quot;Invalid token&quot;}&#10;assert 401 == 200&#10; +  where 401 = &lt;Response [401]&gt;.status_code&quot;">backend/tests/test_iteration10_regression.py:70: in test_patient_id
+    assert resp.status_code == 200, f"Failed to get patients: {resp.text}"
+E   AssertionError: Failed to get patients: {"detail":"Invalid token"}
+E   assert 401 == 200
+E    +  where 401 = &lt;Response [401]&gt;.status_code</error></testcase><testcase classname="backend.tests.test_iteration10_regression.TestLabResultsModule" name="test_list_lab_results" time="0.000"><error message="failed on setup with &quot;AssertionError: Failed to get patients: {&quot;detail&quot;:&quot;Invalid token&quot;}&#10;assert 401 == 200&#10; +  where 401 = &lt;Response [401]&gt;.status_code&quot;">backend/tests/test_iteration10_regression.py:70: in test_patient_id
+    assert resp.status_code == 200, f"Failed to get patients: {resp.text}"
+E   AssertionError: Failed to get patients: {"detail":"Invalid token"}
+E   assert 401 == 200
+E    +  where 401 = &lt;Response [401]&gt;.status_code</error></testcase><testcase classname="backend.tests.test_iteration10_regression.TestLabResultsModule" name="test_delete_lab_result_author_can_delete" time="0.000"><skipped type="pytest.skip" message="No lab result ID from previous test">/app/backend/tests/test_iteration10_regression.py:578: No lab result ID from previous test</skipped></testcase><testcase classname="backend.tests.test_iteration10_regression.TestLabResultsModule" name="test_deleted_lab_not_in_list" time="0.000"><error message="failed on setup with &quot;AssertionError: Failed to get patients: {&quot;detail&quot;:&quot;Invalid token&quot;}&#10;assert 401 == 200&#10; +  where 401 = &lt;Response [401]&gt;.status_code&quot;">backend/tests/test_iteration10_regression.py:70: in test_patient_id
+    assert resp.status_code == 200, f"Failed to get patients: {resp.text}"
+E   AssertionError: Failed to get patients: {"detail":"Invalid token"}
+E   assert 401 == 200
+E    +  where 401 = &lt;Response [401]&gt;.status_code</error></testcase><testcase classname="backend.tests.test_iteration10_regression.TestLabResultsModule" name="test_delete_lab_result_non_author_forbidden" time="0.369"><error message="failed on setup with &quot;AssertionError: Failed to get patients: {&quot;detail&quot;:&quot;Invalid token&quot;}&#10;assert 401 == 200&#10; +  where 401 = &lt;Response [401]&gt;.status_code&quot;">backend/tests/test_iteration10_regression.py:70: in test_patient_id
+    assert resp.status_code == 200, f"Failed to get patients: {resp.text}"
+E   AssertionError: Failed to get patients: {"detail":"Invalid token"}
+E   assert 401 == 200
+E    +  where 401 = &lt;Response [401]&gt;.status_code</error></testcase><testcase classname="backend.tests.test_iteration10_regression.TestRBAC" name="test_nurse_cannot_add_billing_transaction" time="0.334"><error message="failed on setup with &quot;AssertionError: Failed to get patients: {&quot;detail&quot;:&quot;Invalid token&quot;}&#10;assert 401 == 200&#10; +  where 401 = &lt;Response [401]&gt;.status_code&quot;">backend/tests/test_iteration10_regression.py:70: in test_patient_id
+    assert resp.status_code == 200, f"Failed to get patients: {resp.text}"
+E   AssertionError: Failed to get patients: {"detail":"Invalid token"}
+E   assert 401 == 200
+E    +  where 401 = &lt;Response [401]&gt;.status_code</error></testcase><testcase classname="backend.tests.test_iteration10_regression.TestRBAC" name="test_nurse_can_view_billing" time="0.000"><error message="failed on setup with &quot;AssertionError: Failed to get patients: {&quot;detail&quot;:&quot;Invalid token&quot;}&#10;assert 401 == 200&#10; +  where 401 = &lt;Response [401]&gt;.status_code&quot;">backend/tests/test_iteration10_regression.py:70: in test_patient_id
+    assert resp.status_code == 200, f"Failed to get patients: {resp.text}"
+E   AssertionError: Failed to get patients: {"detail":"Invalid token"}
+E   assert 401 == 200
+E    +  where 401 = &lt;Response [401]&gt;.status_code</error></testcase><testcase classname="backend.tests.test_iteration10_regression.TestRBAC" name="test_nurse_can_view_labs" time="0.000"><error message="failed on setup with &quot;AssertionError: Failed to get patients: {&quot;detail&quot;:&quot;Invalid token&quot;}&#10;assert 401 == 200&#10; +  where 401 = &lt;Response [401]&gt;.status_code&quot;">backend/tests/test_iteration10_regression.py:70: in test_patient_id
+    assert resp.status_code == 200, f"Failed to get patients: {resp.text}"
+E   AssertionError: Failed to get patients: {"detail":"Invalid token"}
+E   assert 401 == 200
+E    +  where 401 = &lt;Response [401]&gt;.status_code</error></testcase><testcase classname="backend.tests.test_iteration10_regression.TestRBAC" name="test_nurse_can_create_labs" time="0.000"><error message="failed on setup with &quot;AssertionError: Failed to get patients: {&quot;detail&quot;:&quot;Invalid token&quot;}&#10;assert 401 == 200&#10; +  where 401 = &lt;Response [401]&gt;.status_code&quot;">backend/tests/test_iteration10_regression.py:70: in test_patient_id
+    assert resp.status_code == 200, f"Failed to get patients: {resp.text}"
+E   AssertionError: Failed to get patients: {"detail":"Invalid token"}
+E   assert 401 == 200
+E    +  where 401 = &lt;Response [401]&gt;.status_code</error></testcase><testcase classname="backend.tests.test_iteration10_regression.TestRegression" name="test_health_endpoint" time="0.136" /><testcase classname="backend.tests.test_iteration10_regression.TestRegression" name="test_login_works" time="0.427"><failure message="AssertionError: assert 'token' in {'access_token': 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIwM2NiNzYwMi00NzMwLTQ3OTgtYjgyYy04ZjkwMDMxNmVlZGEiLCJlbWFpbCI6ImFkbWluQG5ldXJvYWxlcnQuaW4iLCJyb2xlIjoiYWRtaW4iLCJleHAiOjE3NzY3NTQ0NjEsImlhdCI6MTc3NjcxMTI2MSwidHlwZSI6ImFjY2VzcyJ9.cJGDzZDI0ymMLDfhfjwOjVT3aeVXseLZ66iNiH4d2R8', 'session': {'aadhaar_verified': True, 'can_write_remote': True, 'face_similarity': None, 'face_verified': True, ...}, 'user': {'aadhaar_enrolled': False, 'aadhaar_last4_masked': '', 'assigned_wards': ['icu', 'stepdown'], 'created_at': '2026-04-18T03:40:59.660033+00:00', ...}}&#10; +  where {'access_token': 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIwM2NiNzYwMi00NzMwLTQ3OTgtYjgyYy04ZjkwMDMxNmVlZGEiLCJlbWFpbCI6ImFkbWluQG5ldXJvYWxlcnQuaW4iLCJyb2xlIjoiYWRtaW4iLCJleHAiOjE3NzY3NTQ0NjEsImlhdCI6MTc3NjcxMTI2MSwidHlwZSI6ImFjY2VzcyJ9.cJGDzZDI0ymMLDfhfjwOjVT3aeVXseLZ66iNiH4d2R8', 'session': {'aadhaar_verified': True, 'can_write_remote': True, 'face_similarity': None, 'face_verified': True, ...}, 'user': {'aadhaar_enrolled': False, 'aadhaar_last4_masked': '', 'assigned_wards': ['icu', 'stepdown'], 'created_at': '2026-04-18T03:40:59.660033+00:00', ...}} = json()&#10; +    where json = &lt;Response [200]&gt;.json">backend/tests/test_iteration10_regression.py:682: in test_login_works
+    assert "token" in resp.json()
+E   AssertionError: assert 'token' in {'access_token': 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIwM2NiNzYwMi00NzMwLTQ3OTgtYjgyYy04ZjkwMDMxNmVlZGEiLCJlbWFpbCI6ImFkbWluQG5ldXJvYWxlcnQuaW4iLCJyb2xlIjoiYWRtaW4iLCJleHAiOjE3NzY3NTQ0NjEsImlhdCI6MTc3NjcxMTI2MSwidHlwZSI6ImFjY2VzcyJ9.cJGDzZDI0ymMLDfhfjwOjVT3aeVXseLZ66iNiH4d2R8', 'session': {'aadhaar_verified': True, 'can_write_remote': True, 'face_similarity': None, 'face_verified': True, ...}, 'user': {'aadhaar_enrolled': False, 'aadhaar_last4_masked': '', 'assigned_wards': ['icu', 'stepdown'], 'created_at': '2026-04-18T03:40:59.660033+00:00', ...}}
+E    +  where {'access_token': 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIwM2NiNzYwMi00NzMwLTQ3OTgtYjgyYy04ZjkwMDMxNmVlZGEiLCJlbWFpbCI6ImFkbWluQG5ldXJvYWxlcnQuaW4iLCJyb2xlIjoiYWRtaW4iLCJleHAiOjE3NzY3NTQ0NjEsImlhdCI6MTc3NjcxMTI2MSwidHlwZSI6ImFjY2VzcyJ9.cJGDzZDI0ymMLDfhfjwOjVT3aeVXseLZ66iNiH4d2R8', 'session': {'aadhaar_verified': True, 'can_write_remote': True, 'face_similarity': None, 'face_verified': True, ...}, 'user': {'aadhaar_enrolled': False, 'aadhaar_last4_masked': '', 'assigned_wards': ['icu', 'stepdown'], 'created_at': '2026-04-18T03:40:59.660033+00:00', ...}} = json()
+E    +    where json = &lt;Response [200]&gt;.json</failure></testcase><testcase classname="backend.tests.test_iteration10_regression.TestRegression" name="test_patients_list" time="0.160"><failure message="assert 401 == 200&#10; +  where 401 = &lt;Response [401]&gt;.status_code">backend/tests/test_iteration10_regression.py:688: in test_patients_list
+    assert resp.status_code == 200
+E   assert 401 == 200
+E    +  where 401 = &lt;Response [401]&gt;.status_code</failure></testcase><testcase classname="backend.tests.test_iteration10_regression.TestRegression" name="test_wards_list" time="0.108"><failure message="assert 401 == 200&#10; +  where 401 = &lt;Response [401]&gt;.status_code">backend/tests/test_iteration10_regression.py:695: in test_wards_list
+    assert resp.status_code == 200
+E   assert 401 == 200
+E    +  where 401 = &lt;Response [401]&gt;.status_code</failure></testcase><testcase classname="backend.tests.test_iteration10_regression.TestRegression" name="test_audit_logs_verify" time="0.114"><failure message="assert 401 == 200&#10; +  where 401 = &lt;Response [401]&gt;.status_code">backend/tests/test_iteration10_regression.py:701: in test_audit_logs_verify
+    assert resp.status_code == 200
+E   assert 401 == 200
+E    +  where 401 = &lt;Response [401]&gt;.status_code</failure></testcase></testsuite></testsuites>

@@ -1,0 +1,81 @@
+{
+  "summary": "Iteration 2 testing completed for NeuroAlert NABH Platform. Tested new endpoints: live-update (AI-powered NL parsing), patient chatbot, and alerts listing. Fixed a bug where Gemini sometimes returns a list instead of dict. All 16 new tests pass + 35 regression tests pass.",
+  "backend_issues": {
+    "critical": [],
+    "minor": []
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": []
+  },
+  "test_report_links": [
+    "/app/backend/tests/test_live_update_chatbot_alerts.py",
+    "/app/backend/tests/test_neuroalert_api.py",
+    "/app/test_reports/pytest/iteration2_results.xml"
+  ],
+  "action_items": [],
+  "critical_code_review_comments": [
+    "Fixed bug in gemini_live_parse: Gemini sometimes returns a list directly instead of {actions: [...]}. Added normalization to wrap list in expected dict format.",
+    "Live-update endpoint correctly parses vitals (BP, HR, SpO2, GCS), interventions, and triggers alerts for GCS<13",
+    "Role-based field locking works: nurse/intern blocked from diagnosis/care_plan updates (blocked_by_role in response)",
+    "Patient chatbot correctly builds context from patient data, vitals, and notes; persists thread per user+patient",
+    "Alerts endpoint returns unresolved alerts for patient",
+    "Audit chain integrity maintained after new writes"
+  ],
+  "updated_files": [
+    "/app/backend/server.py",
+    "/app/backend/tests/test_live_update_chatbot_alerts.py"
+  ],
+  "success_rate": {
+    "backend": "100%",
+    "frontend": "N/A (backend only testing)"
+  },
+  "test_credentials": {
+    "admin": "admin@neuroalert.in / Admin@NeuroAlert2026",
+    "consultant": "dr.mehta@neuroalert.in / Consultant@2026",
+    "nurse": "nurse.sneha@neuroalert.in / Nurse@2026",
+    "intern": "intern.ravi@neuroalert.in / Intern@2026"
+  },
+  "seed_data_creation": "Used existing seeded patients for testing",
+  "retest_needed": false,
+  "should_main_agent_self_test": false,
+  "context_for_next_testing_agent": "All new endpoints tested and working. Test file at /app/backend/tests/test_live_update_chatbot_alerts.py covers: live-update with vitals/interventions/alerts, role-based field locking (nurse/intern blocked from diagnosis/care_plan), patient chatbot (POST and GET thread), alerts listing, audit log verification. Bug fixed: gemini_live_parse now handles both dict and list responses from Gemini.",
+  "tests_executed": {
+    "new_tests": {
+      "total": 16,
+      "passed": 16,
+      "failed": 0
+    },
+    "regression_tests": {
+      "total": 36,
+      "passed": 35,
+      "skipped": 1,
+      "skipped_reason": "UHID already exists from previous test run"
+    }
+  },
+  "features_verified": [
+    "POST /api/case/{patient_id}/live-update as admin - parses vitals (BP, HR, SpO2, GCS), interventions, triggers alerts",
+    "POST /api/case/{patient_id}/live-update as nurse - diagnosis/care_plan blocked (blocked_by_role=nurse)",
+    "POST /api/case/{patient_id}/live-update as consultant - care_plan update allowed (not blocked)",
+    "POST /api/case/{patient_id}/live-update unauthenticated - returns 401",
+    "POST /api/case/{patient_id}/live-update as intern - diagnosis blocked (blocked_by_role=intern)",
+    "GCS<13 triggers critical alert and posts to ward chat thread (is_alert=true)",
+    "GET /api/alerts/{patient_id} - returns unresolved alerts",
+    "POST /api/chat/patient-bot - returns reply >20 chars, persists thread",
+    "POST /api/chat/patient-bot follow-up - thread_len grows",
+    "GET /api/chat/patient-bot/{patient_id} - returns persisted thread with messages array",
+    "Live-update creates audit log entries (VITALS, CASE_SHEET, ALERT)",
+    "Audit chain integrity verified after new writes",
+    "Regression: GET /api/patients still works",
+    "Regression: POST /api/auth/login still works",
+    "Regression: GET /api/audit-logs still works"
+  ],
+  "bug_fixed": {
+    "description": "gemini_live_parse sometimes received a list from Gemini instead of expected dict with 'actions' key",
+    "root_cause": "Gemini 2.5 Flash occasionally returns JSON array directly instead of {actions: [...], parsed_summary: ...}",
+    "fix_applied": "Added normalization in gemini_live_parse to wrap list in expected dict format: if isinstance(parsed, list): return {'actions': parsed, 'parsed_summary': f'Parsed {len(parsed)} action(s)'}",
+    "file_modified": "/app/backend/server.py",
+    "line_numbers": "1207-1238"
+  }
+}

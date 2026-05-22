@@ -1,0 +1,117 @@
+{
+  "summary": "Iteration 6 testing completed for NeuroAlert NABH Platform. All 38 new tests passed. Tested Twilio inbound webhook /api/twilio/inbound (PUBLIC no-auth), Aadhaar last-4 second factor enrolment and login flow, face-api.js 128-d descriptor upgrade, GET /api/chat/whatsapp/config with inbound_webhook_url, GET /api/twilio/inbound/recent (admin/consultant only), and end-to-end ACK cycle via inbound webhook. All regression tests pass (39 from iteration 5, 29 from iteration 4).",
+  "backend_issues": {
+    "critical": [],
+    "minor": []
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": []
+  },
+  "test_report_links": [
+    "/app/backend/tests/test_iteration6_inbound_aadhaar_face.py",
+    "/app/test_reports/pytest/iteration6_results.xml"
+  ],
+  "action_items": [],
+  "critical_code_review_comments": [
+    "TWILIO INBOUND WEBHOOK VERIFIED: POST /api/twilio/inbound (PUBLIC no-auth) accepts form-urlencoded with From/To/Body/MessageSid, returns TwiML XML response",
+    "ACK COMMAND VERIFIED: Body='ack <alert-id>' or 'ack <first-8-chars>' resolves alert with resolved_via='whatsapp_inbound', returns TwiML confirmation",
+    "ACK ALONE VERIFIED: Body='ack' (no id) resolves most recent critical unresolved alert",
+    "WARD CHAT MIRRORING VERIFIED: Non-ACK inbound from mapped number mirrors to ward chat thread",
+    "UNKNOWN SENDER VERIFIED: Inbound from unmapped number returns help text TwiML",
+    "INBOUND PERSISTENCE VERIFIED: All inbound messages persisted in db.whatsapp_inbound collection",
+    "AADHAAR ENROLMENT VERIFIED: POST /api/auth/enroll-aadhaar sets aadhaar_last4, GET /api/auth/me returns aadhaar_enrolled=true and aadhaar_last4_masked='XXXX-9876'",
+    "AADHAAR DELETE VERIFIED: DELETE /api/auth/enroll-aadhaar clears enrolment",
+    "AADHAAR LOGIN FLOW VERIFIED: If enrolled, login without aadhaar_last4 → 401 'Aadhaar last-4 required', wrong → 401 'mismatch', correct → 200 with session.aadhaar_verified=true",
+    "AADHAAR BACK-COMPAT VERIFIED: Users without aadhaar enrolled can still login normally",
+    "FACE 128-D VERIFIED: POST /api/auth/enroll-face with 128-float array stores descriptor, GET /api/auth/me shows face_descriptor_dim=128",
+    "FACE LEGACY 64-D VERIFIED: Still accepts ≥64-length arrays for backward compatibility",
+    "FACE LOGIN VERIFIED: Login with matching 128-d descriptor → face_verified=true (cosine sim ≥ 0.6), mismatched → 401",
+    "WHATSAPP CONFIG VERIFIED: GET /api/chat/whatsapp/config returns inbound_webhook_url (absolute URL ending /api/twilio/inbound) and inbound_hint",
+    "INBOUND RECENT VERIFIED: GET /api/twilio/inbound/recent returns last 30 raw inbound rows, admin/consultant only (nurse → 403)",
+    "E2E ACK CYCLE VERIFIED: Critical alert created via POST /api/vitals, consultant's personal_whatsapp set, inbound ACK from that number resolves alert with consultant's name, chat_message row inserted with ✅ ACK",
+    "ESCALATION BODY VERIFIED: escalation.py line 173 includes 'Reply: ack {alert_id[:8]}' in personal fanout body",
+    "AUDIT CHAIN VERIFIED: GET /api/audit-logs/verify returns broken_count=0 after all operations"
+  ],
+  "updated_files": [
+    "/app/backend/tests/test_iteration6_inbound_aadhaar_face.py"
+  ],
+  "success_rate": {
+    "backend": "100%",
+    "frontend": "N/A (backend only testing)"
+  },
+  "test_credentials": {
+    "admin": "admin@neuroalert.in / Admin@NeuroAlert2026",
+    "consultant": "dr.mehta@neuroalert.in / Consultant@2026",
+    "nurse": "nurse.sneha@neuroalert.in / Nurse@2026",
+    "twilio_test_number": "+15005550006"
+  },
+  "seed_data_creation": "Used existing seeded patients and wards. Set consultant's personal_whatsapp to +15005550006 for E2E ACK testing. Admin's aadhaar enrolment is cleared after tests via cleanup fixture.",
+  "retest_needed": false,
+  "should_main_agent_self_test": false,
+  "context_for_next_testing_agent": "All new P1 features tested and working. Test file at /app/backend/tests/test_iteration6_inbound_aadhaar_face.py covers: Aadhaar enrolment (8 tests), Face 128-d descriptor (6 tests), WhatsApp config inbound URL (3 tests), Twilio inbound webhook (3 tests), Inbound recent RBAC (3 tests), ACK via inbound (4 tests), E2E ACK cycle (1 test), Ward chat mirroring (1 test), Audit chain (1 test), Regression (8 tests). IMPORTANT: Admin's aadhaar is cleared after tests to prevent breaking subsequent logins. Regression tests from iteration 5 (39 tests) and iteration 4 (29 tests) all pass.",
+  "tests_executed": {
+    "new_tests": {
+      "total": 38,
+      "passed": 38,
+      "failed": 0
+    },
+    "regression_tests": {
+      "iteration5_tests": {
+        "total": 39,
+        "passed": 39,
+        "failed": 0
+      },
+      "iteration4_tests": {
+        "total": 29,
+        "passed": 29,
+        "failed": 0
+      }
+    },
+    "total_all_tests": 106,
+    "total_passed": 106,
+    "total_failed": 0
+  },
+  "features_verified": [
+    "POST /api/twilio/inbound (PUBLIC no-auth) — accepts form-urlencoded From/To/Body/MessageSid, returns TwiML XML",
+    "POST /api/twilio/inbound with Body='ack <full-alert-id>' — resolves alert with resolved_via='whatsapp_inbound'",
+    "POST /api/twilio/inbound with Body='ack <first-8-chars>' — resolves alert by prefix match",
+    "POST /api/twilio/inbound with Body='ack' (no id) — resolves most recent critical unresolved alert",
+    "POST /api/twilio/inbound with Body='ack <non-existent-id>' — returns 'No matching open alert' help text",
+    "POST /api/twilio/inbound from mapped ward number — mirrors message to ward chat thread",
+    "POST /api/twilio/inbound from unknown number — returns help text about ward mapping",
+    "All inbound messages persisted in db.whatsapp_inbound collection",
+    "GET /api/chat/whatsapp/config as admin — includes inbound_webhook_url ending /api/twilio/inbound",
+    "GET /api/chat/whatsapp/config as consultant — includes inbound_webhook_url",
+    "GET /api/chat/whatsapp/config as nurse — returns 403",
+    "GET /api/twilio/inbound/recent as admin — returns last 30 raw inbound rows",
+    "GET /api/twilio/inbound/recent as consultant — returns last 30 raw inbound rows",
+    "GET /api/twilio/inbound/recent as nurse — returns 403",
+    "POST /api/auth/enroll-aadhaar with valid 4-digit — sets aadhaar_last4, returns ok=true, masked='XXXX-9876'",
+    "POST /api/auth/enroll-aadhaar with non-4-digit — returns 400",
+    "GET /api/auth/me — returns aadhaar_enrolled=true, aadhaar_last4_masked='XXXX-9876' when enrolled",
+    "DELETE /api/auth/enroll-aadhaar — clears enrolment, returns aadhaar_enrolled=false",
+    "POST /api/auth/login without aadhaar_last4 when enrolled — returns 401 'Aadhaar last-4 required'",
+    "POST /api/auth/login with wrong aadhaar_last4 — returns 401 'mismatch'",
+    "POST /api/auth/login with correct aadhaar_last4 — returns 200 with session.aadhaar_verified=true",
+    "POST /api/auth/login without aadhaar_last4 when NOT enrolled — works normally (back-compat)",
+    "POST /api/auth/enroll-face with 128-float array — stores descriptor, returns descriptor_dim=128",
+    "POST /api/auth/enroll-face with 64-float array — still accepted (legacy support)",
+    "POST /api/auth/enroll-face with <64 floats — returns 400",
+    "GET /api/auth/me — returns face_enrolled=true, face_descriptor_dim=128 when enrolled",
+    "POST /api/auth/login with matching 128-d descriptor — face_verified=true, face_similarity≥0.99",
+    "POST /api/auth/login with mismatched 128-d descriptor — returns 401 'Face mismatch'",
+    "E2E ACK cycle: consultant sets personal_whatsapp, critical alert created, inbound ACK from consultant's number resolves alert with consultant's name, chat_message inserted with ✅ ACK",
+    "Escalation body includes 'Reply: ack {alert_id[:8]}' text",
+    "GET /api/audit-logs/verify — broken_count=0, integrity_ok=true",
+    "Regression: POST /api/auth/login — still working",
+    "Regression: GET /api/patients — still working",
+    "Regression: GET /api/wards — still working",
+    "Regression: GET /api/vitals/{patient_id} — still working",
+    "Regression: GET /api/escalation/rules — still working",
+    "Regression: GET /api/handover/generate/{ward_id}/pdf — still working",
+    "Regression: GET /api/chat/channels — still working",
+    "Regression: GET /api/abbreviations — still working"
+  ]
+}

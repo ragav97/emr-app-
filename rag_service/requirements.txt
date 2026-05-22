@@ -1,0 +1,30 @@
+# NeuroAlert RAG microservice — Python deps
+# Keep deliberately lightweight. Runs on CPU; adds ~2GB disk for model weights.
+fastapi==0.110.1
+uvicorn[standard]==0.25.0
+pydantic>=2.6.4
+python-dotenv>=1.0.1
+python-multipart>=0.0.9
+
+# PDF parsing
+pypdf>=4.2.0
+pdfplumber>=0.11.0
+
+# Chunking / splitters (langchain-community stays CPU-only; we use only splitters + loaders)
+langchain>=0.2.11
+langchain-community>=0.2.10
+langchain-text-splitters>=0.2.2
+
+# Local embeddings — HuggingFace sentence-transformers
+sentence-transformers>=3.0.0
+torch>=2.1.0
+
+# Local vector store
+chromadb>=0.5.0
+
+# Local LLM client
+ollama>=0.3.3
+
+# Misc
+tqdm>=4.66.0
+requests>=2.31.0

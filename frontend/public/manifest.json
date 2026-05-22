@@ -1,0 +1,33 @@
+{
+  "short_name": "NeuroAlert",
+  "name": "NeuroAlert — NABH Ward Platform",
+  "description": "Signed, stamped, audit-ready ward tool for handover, ICU, and post-call moments.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#F7F6F2",
+  "theme_color": "#0D3B40",
+  "lang": "en-IN",
+  "dir": "ltr",
+  "categories": ["health", "medical", "productivity"],
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    { "name": "Handover", "url": "/handover" },
+    { "name": "Ward Chat", "url": "/chat" },
+    { "name": "Escalation", "url": "/escalation" }
+  ]
+}
